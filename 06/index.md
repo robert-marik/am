@@ -6,6 +6,7 @@
 * Mezi aplikace spadá střední hodnota na dvourozměrné oblasti.
 * Pomocí dvojného integrálu je definován kvadratický moment průřezu nosníku, což je zásadní veličina ovlivňující tuhost a chování těchto nosníků při deformaci.
 * Pomocí dvojného integrálu je možné určit množství veličiny ze znalosti její plošné hustoty. To využijeme později při makroskopické formulaci bilance stavové veličiny a při odvození difuzní rovnice v integrálním tvaru.
+* **Praktická úloha z dřevostaveb.** Máme dvě stejné fošny a známe jejich rozměry. *O kolik méně se prohnou a o kolik více unesou, když je slepíme, místo abychom je jen položili na sebe?*
 ```
 
 ```{admonition} Prerekvizity
@@ -501,6 +502,34 @@ a momentu setrvačnosti hmotného bodu ležícího
 v těžišti množiny a o stejné hmotnosti jako je hmotnost množiny vzhledem k ose $o$.*
 
 \fi
+
+### Dvě fošny: slepit, nebo jen položit na sebe?
+
+Dvě stejné fošny položíme na sebe a použijeme jako nosník. O kolik bude nosník tužší a únosnější, když je k sobě slepíme? Materiálu je v obou případech stejně.
+
+```{figure} fosny.png
+Dvě fošny při stejném zatížení (průhyb je zvětšen, poměr průhybů odpovídá výpočtu). Barva ukazuje poměrné prodloužení podél vláken, červená je tah a modrá tlak. Vpravo rozložení tohoto prodloužení po výšce uprostřed rozpětí.
+```
+
+Každá fošna má šířku $a$ a výšku $h$.
+
+**Volně položené fošny.** Fošny po sobě kloužou, což je vidět na jejich koncích. Každá se ohýbá okolo své vlastní osy s kvadratickým momentem $I_1=\frac1{12}ah^3$. Zatížení si rozdělí napůl a celková tuhost odpovídá součtu
+$$I_{\text{volné}}=2I_1=\frac 16ah^3.$$
+
+**Slepené fošny.** Lepidlo klouzání zabrání a průřez se ohýbá jako celek okolo společné osy, která leží ve spáře. Integrál přes celý průřez je součtem integrálů přes jednotlivé fošny. Těžiště každé fošny má od společné osy vzdálenost $\frac h2$ a podle Steinerovy věty je
+$$I_{\text{slepené}}=2\left(I_1+ah\left(\frac h2\right)^2\right)=2\left(\frac1{12}ah^3+\frac 14ah^3\right)=\frac 23ah^3=4I_{\text{volné}}.$$
+Stejný výsledek dá přímo vzorec pro obdélník výšky $2h$, protože $\frac 1{12}a(2h)^3=\frac 23ah^3$. Steinerova věta však navíc ukazuje, *odkud* se tuhost bere. Tři čtvrtiny tuhosti slepeného nosníku tvoří člen $ah\left(\frac h2\right)^2$, tedy posun fošen mimo osu, který bez lepidla nemáme.
+
+**Napětí.** Poměrné prodloužení podél vláken ([přednáška 2](../02/index.md)) je při ohybu úměrné vzdálenosti $y$ od osy, okolo které se průřez ohýbá, a napětí je úměrné prodloužení, $\sigma=cy$. Pokud osu $y$ orientujeme tak, že tažená strana má $y>0$, musí momenty těchto napětí dát dohromady ohybový moment $M$, který vyvolalo zatížení,
+$$M=\iint_\Omega\sigma y\,\mathrm dx\mathrm dy=c\iint_\Omega y^2\,\mathrm dx\mathrm dy=cI,\qquad\text{a tedy}\qquad \sigma=\frac{M}{I}y.$$
+Největší napětí je na okraji.
+
+* U volných fošen nese každá moment $\frac M2$ a okraj je ve vzdálenosti $\frac h2$. Napětí na okraji je $$\frac{\frac M2\cdot\frac h2}{\frac1{12}ah^3}=\frac{3M}{ah^2}.$$
+* U slepených fošen je okraj ve vzdálenosti $h$ a napětí na okraji je $$\frac{M\cdot h}{\frac 23ah^3}=\frac{3M}{2ah^2}.$$
+
+**Závěr.** Slepením stejných dvou fošen klesne průhyb na *čtvrtinu* a největší ohybové napětí na *polovinu*. Pro $n$ fošen je stejným postupem tuhost $n^2$-krát větší a napětí $n$-krát menší. Na tomto principu stojí lepené lamelové dřevo.
+
+Spára za to platí smykem. Leží uprostřed výšky, kde je smykové napětí z [přednášky 3](../03/index.md) největší, a lepidlo je musí přenést. Hřebíky nebo vruty spáru úplně neznehybní, a tuhost sbíjeného nosníku proto leží někde mezi oběma vypočtenými hodnotami.
 
 ### Tlak na svislou plochu
 

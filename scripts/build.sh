@@ -1,5 +1,15 @@
 # Build book by sphinx. Jupyterbook does not (probably) work well with double dollas 
-directory=../_build/html
+# Preklada se do pomocneho adresare a do cile se zkopiruji az hotove stranky.
+# Jinak by se behem prekladu na webu objevily prikazy \iffalse, \fi apod.
+cil=../_build/html
+directory=../_build/html_priprava
+
+# Styly a skripty musi byt na miste uz pred prekladem. Sphinx z nich pocita verzi
+# (?v=...), podle ktere prohlizec pozna, ze ma nacist novy soubor.
+rm -rf $directory
+mkdir -p $directory/_static
+if [ -d $cil/_static ]; then cp -a $cil/_static $directory/; fi
+cp custom.css custom.js $directory/_static/
 
 # touch ../intro.md
 sphinx-build -Ea ../ $directory -b html
@@ -59,3 +69,9 @@ sed -i 's/<p>manim:\(.*\)|\(.*\)|\(.*\)<\/p>/<div class="obtekat"><figure><a hre
 cp custom.css $directory/_static/styles/
 cp custom.css $directory/_static/
 cp custom.js $directory/_static/
+
+# Presun hotoveho webu do cile
+mkdir -p $cil
+rsync -a --delete --delay-updates $directory/ $cil/
+rm -rf $directory
+echo "Hotovy web je v $cil"

@@ -5,6 +5,8 @@
 * Představíme si univerzální nástroj umožňující popsat libovolný transportní děj v přírodě. Tedy transport energie (vedení tepla), transport vody (sušení dřeva, proudění podzemní vody, proudění tzv. mělké vody) a transport látky obecně (pohyb sedimentů, pohyb tektonických vrstev).
 * Aparát z této přednášky se věnuje základním principům transportních dějů. Budeme se zaměřovat především na transport energie nebo látky materiálem. Naučíme se základní představu o fungování těchto dějů naformulovat matematicky. Vzniklé rovnice řešit nebudeme, což vůbec nevadí. Řešení za nás zvládnou počítače. Role člověka je nezastupitelná při tom nejdůležitějším, při formulaci modelu. To bude i naším hlavním úkolem.
 * Během analýzy transportních jevů si představíme nový diferenciální operátor: operátor divergence. Divergence vyjadřuje, zda tok zesiluje a nabírá na intenzitě (tj. z daného místa více vytéká, než teče dovnitř) nebo naopak.
+* **Rovnice statické rovnováhy.** Ukážeme si, že stejným aparátem se popisuje i přenos sil v konstrukcích. Zavedeme tenzor napětí a pomocí divergence odvodíme rovnice, které musí napětí v tělese v klidu splňovat.
+* **Praktická úloha z dřevostaveb.** Víme, jak se podél stropního trámu mění napětí ve směru vláken. *Jak velký smyk to v trámu vyvolá a ve kterém místě proto hrozí, že se trám podélně rozštípne?*
 ```
 
 ```{admonition} Prerekvizity.
@@ -195,18 +197,12 @@ praktickém použití většinou preferujeme názornou interpretaci
 jednotlivých veličin a proto se v rovnici mohou objevit další
 konstanty úměrnosti, které umožní sladit jednotky a fyzikální
 interpretaci členů. Někdy se naopak snažíme konstanty co nejvíce
-redukovat metodami transformace popsanými v přednášce o diferenciálních rovnicích. Proto volíme vhodné násobky veličin
-vystupujících v matematické formulaci tak, aby se co nejvíce konstant
+redukovat. Proto volíme vhodné násobky veličin
+vystupujících v matematické formulaci tak, aby se co nejvíce konstant
 eliminovalo, případně shluklo do jediné veličiny. Zkušenosti ukazují,
-že je vhodné volit veličiny bezrozměrné. Například v publikaci
-P. Horáček, Fyzikální a mechanické vlastnosti dřeva I je zavedena
-[bezrozměrná vlhkost, bezrozměrný čas a bezrozměrná
-vzdálenost](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180;lang=cz)
-na straně 61 pro rovnici popisující difuzi a [charakteristická délka,
-Biotovo číslo (bezrozměrná tepelná vodivost) a bezrozměrná teplota,
-bezrozměrný čas a bezrozměrná
-vzdálenost](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9182;lang=cz)
-pro rovnici popisující vedení tepla na stranách 88 a 89.
+že je vhodné volit veličiny bezrozměrné. Pro rovnici vedení tepla jsme si
+tento postup ukázali v [první přednášce](../01/index.md), obecněji se mu budeme
+věnovat v [přednášce o diferenciálních rovnicích](../08/index.md).
 
 V této rovnici není zahrnut případ, kdy se veličina přenáší ještě i prouděním hmotného prostředí (konvekce).
 
@@ -367,13 +363,6 @@ $$\rho c\frac{\partial T}{\partial t}=k\nabla \cdot (\nabla T)$$
 a ve složkách
 $$\rho c\frac{\partial T}{\partial t}=k\left(\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}\right).$$
 
-\iffalse
-
-Pro $\tau=\frac{kt}{\rho c}$ (změna jednotky času) dostáváme ještě jednodušší vyjádření ve tvaru
-$$\frac{\partial T}{\partial \tau}=\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}.$$
-
-\fi
-
 ### Ortotropní materiál, nehomogenní nebo nelineární
 
 Dvourozměrný ortotropní materiál má dva charakteristické směry související s rovinami symetrie. Zvolíme soustavu souřadnic tak, aby osy byly orientovány ve
@@ -473,6 +462,136 @@ provozů*. Aplikace jsou dále v detekci zdroje kontaminace pitné vody a odhad
 U proudění s napjatou hladinou (mezi dvěma nepropustnými vrstvami, angl. *confined aquifer*) transmisivita závisí pouze na fyzikálních vlastnostech zvodně. Například pro homogenní izotropní materiál je konstantní. U proudění s volnou hladinou (bez horní nepropustné vrstvy, angl. *unconfined aquifer*) je transmisivita úměrná tloušťce vrstvy obsahující vodu. Zpravidla nulovou hodnotu piezometrické hladiny volíme na dolní nepropustné vrstvě a potom platí $T=kh$, kde $k$ závisí pouze na fyzikálních vlastnostech půdy. Proto se často rovnice podzemní vody pro proudění s volnou hladinou zapisuje ve tvaru
 $$ {S_S\frac{\partial h}{\partial t}=  \sigma + \nabla\cdot \bigl(kh\nabla h\bigr).}$$
 
+
+## Tenzor napětí a statická rovnováha
+
+Rovnici kontinuity jsme dosud používali pro látku a energii. Stejný aparát popisuje i to, jak se tělesem přenášejí síly. Ukážeme si, že podmínka statické rovnováhy trámu, stěny nebo mostu je také rovnicí kontinuity a že v ní vystupuje divergence.
+
+```{prf:remark} změna značení
+:nonumber:
+V mechanice se písmenem $\sigma$ tradičně značí napětí. V této části proto $\sigma$ (a $\sigma_{ij}$ s indexy) znamená *napětí* a nikoliv vydatnost zdrojů jako v rovnici kontinuity výše. Souřadnice značíme $x_1$, $x_2$, $x_3$ místo $x$, $y$, $z$, stejně jako u tenzoru deformace v [minulé přednášce](../02/index.md).
+```
+
+### Definice tenzoru napětí
+
+Představme si, že zatížené těleso v myšlenkách rozřízneme rovinou. Obě části na sebe v řezu působí silou, která je drží pohromadě. Tuto sílu vztaženou na jednotku plochy řezu nazýváme *napětí*. Jednotkou je pascal, $1\,\mathrm{Pa}=1\,\mathrm{N}/\mathrm{m}^2$, v technické praxi $1\,\mathrm{MPa}=1\,\mathrm{N}/\mathrm{mm}^2$.
+
+Napětí závisí nejen na místě, ale i na tom, jak řez vedeme. Lano visícího břemene je v příčném řezu namáháno, v podélném řezu nikoliv. K popisu napjatosti v bodě proto nestačí jeden vektor. Stačí ale znát napětí na třech řezech kolmých k souřadným osám.
+
+```{prf:definition} tenzor napětí
+:nonumber:
+*Tenzor napětí* v daném bodě je matice
+$$\sigma=\begin{pmatrix}\sigma_{11}&\sigma_{12}&\sigma_{13}\\ \sigma_{21}&\sigma_{22}&\sigma_{23}\\ \sigma_{31}&\sigma_{32}&\sigma_{33}\end{pmatrix},$$
+kde $\sigma_{ij}$ je $i$-tá složka síly působící na jednotku plochy řezu kolmého k ose $x_j$. Jedná se o sílu, kterou na uvažovanou část tělesa působí část ležící za řezem ve směru osy $x_j$.
+```
+
+První index tedy udává *směr síly* a druhý index *řez*, na který síla působí.
+
+* **Normálová napětí** $\sigma_{11}$, $\sigma_{22}$, $\sigma_{33}$ působí kolmo k řezu. Kladná hodnota znamená tah, záporná tlak.
+* **Smyková napětí** $\sigma_{ij}$ pro $i\neq j$ působí v rovině řezu a snaží se obě části tělesa po sobě posunout.
+
+```{figure} tenzor_napeti.png
+Malý element tělesa ve dvou rozměrech. Vlevo komponenty napětí na jeho stěnách. Na protilehlých stěnách mají síly opačný směr, protože akce a reakce v řezu jsou opačné. Vpravo síly ve směru osy $x_1$ na stěnách elementu, jejichž rovnováhu budeme zkoumat, a objemová síla $f_1$.
+```
+
+```{prf:remark} napětí v libovolném řezu
+:nonumber:
+Je-li $\vec n$ jednotkový vektor kolmý k řezu a mířící ven z uvažované části tělesa, je síla na jednotku plochy tohoto řezu rovna $\sigma\vec n$. Tenzor napětí je tedy matice lineárního zobrazení, které každému řezu přiřadí příslušnou sílu. V tomto smyslu devět čísel popisuje napjatost v bodě úplně.
+```
+
+### Odvození rovnic rovnováhy
+
+Z tělesa v myšlenkách vyřízneme malý kvádr o hranách $\Delta x_1$, $\Delta x_2$, $\Delta x_3$. Těleso je v klidu, a proto musí být součet všech sil působících na kvádr nulový. Působí na něj dva druhy sil.
+
+* *Povrchové síly*, kterými na stěny kvádru působí okolní materiál. Jsou dány napětím vynásobeným plochou stěny.
+* *Objemové síly*, které působí na každý kousek materiálu, nejčastěji tíha. Sílu na jednotku objemu označíme $\vec f=(f_1,f_2,f_3)$.
+
+Sečteme síly ve směru osy $x_1$. Každá dvojice protilehlých stěn přispěje rozdílem napětí.
+
+**Stěny kolmé k ose $x_1$** mají plochu $\Delta x_2\Delta x_3$. Na pravé stěně působí napětí $\sigma_{11}$ vypočtené v bodě $x_1+\Delta x_1$ doprava, na levé stěně napětí $\sigma_{11}$ v bodě $x_1$ doleva. Podle lineární aproximace je výsledná síla
+$$\Bigl(\sigma_{11}\big|_{x_1+\Delta x_1}-\sigma_{11}\big|_{x_1}\Bigr)\Delta x_2\Delta x_3\approx\frac{\partial\sigma_{11}}{\partial x_1}\Delta x_1\Delta x_2\Delta x_3.$$
+
+**Stěny kolmé k ose $x_2$** mají plochu $\Delta x_1\Delta x_3$ a ve směru osy $x_1$ na nich působí smykové napětí $\sigma_{12}$. Na horní stěně doprava, na dolní doleva. Výsledná síla je
+$$\Bigl(\sigma_{12}\big|_{x_2+\Delta x_2}-\sigma_{12}\big|_{x_2}\Bigr)\Delta x_1\Delta x_3\approx\frac{\partial\sigma_{12}}{\partial x_2}\Delta x_1\Delta x_2\Delta x_3.$$
+
+**Stěny kolmé k ose $x_3$** přispějí analogicky silou $\frac{\partial\sigma_{13}}{\partial x_3}\Delta x_1\Delta x_2\Delta x_3$.
+
+**Objemová síla** má ve směru osy $x_1$ velikost $f_1\,\Delta x_1\Delta x_2\Delta x_3$.
+
+Součet všech čtyř příspěvků musí být nula. Po vydělení objemem $\Delta x_1\Delta x_2\Delta x_3$ a zmenšení kvádru do bodu dostáváme
+$$\frac{\partial\sigma_{11}}{\partial x_1}+\frac{\partial\sigma_{12}}{\partial x_2}+\frac{\partial\sigma_{13}}{\partial x_3}+f_1=0.$$
+Všimněte si, že konstantní napětí se v bilanci vyruší. O rovnováze nerozhoduje velikost napětí, ale to, jak se napětí mění s polohou.
+
+### Rovnice rovnováhy
+
+Stejná úvaha pro zbylé dva směry dá další dvě rovnice. Celkem máme pro každý směr jednu.
+
+```{prf:theorem} rovnice statické rovnováhy
+:nonumber:
+Těleso, na které působí objemová síla $\vec f=(f_1,f_2,f_3)$, je v klidu, pokud v každém jeho bodě platí
+$$\begin{aligned}
+\frac{\partial\sigma_{11}}{\partial x_1}+\frac{\partial\sigma_{12}}{\partial x_2}+\frac{\partial\sigma_{13}}{\partial x_3}+f_1&=0,\cr 
+\frac{\partial\sigma_{21}}{\partial x_1}+\frac{\partial\sigma_{22}}{\partial x_2}+\frac{\partial\sigma_{23}}{\partial x_3}+f_2&=0,\cr 
+\frac{\partial\sigma_{31}}{\partial x_1}+\frac{\partial\sigma_{32}}{\partial x_2}+\frac{\partial\sigma_{33}}{\partial x_3}+f_3&=0
+\end{aligned}$$
+a tenzor napětí je symetrický, tj. $\sigma_{12}=\sigma_{21}$, $\sigma_{13}=\sigma_{31}$ a $\sigma_{23}=\sigma_{32}$. Stručně
+$$\sum_{j=1}^3\frac{\partial\sigma_{ij}}{\partial x_j}+f_i=0,\qquad \sigma_{ij}=\sigma_{ji}.$$
+```
+
+Symetrie vyjadřuje, že se kvádr ani neotáčí. Na levé části obrázku je vidět, že dvojice sil od napětí $\sigma_{21}$ otáčí elementem proti směru hodinových ručiček a dvojice sil od $\sigma_{12}$ po směru. Momenty těchto dvojic jsou
+$$(\sigma_{21}\,\Delta x_2\Delta x_3)\,\Delta x_1\quad\text{a}\quad(\sigma_{12}\,\Delta x_1\Delta x_3)\,\Delta x_2$$
+a vyruší se právě tehdy, když $\sigma_{12}=\sigma_{21}$. Místo devíti různých komponent má tedy tenzor napětí jenom šest. Praktický důsledek známe ze dřeva: smyk napříč trámem je vždy doprovázen stejně velkým smykem podél vláken, a protože podél vláken je dřevo ve smyku slabší, trám se rozštípne podélně.
+
+### Souvislost s divergencí a rovnicí kontinuity
+
+V první rovnici vystupuje první řádek tenzoru napětí. Pokud jej chápeme jako vektorové pole $\vec s_1=(\sigma_{11},\sigma_{12},\sigma_{13})$, je součet tří parciálních derivací přesně jeho divergence. Totéž platí pro druhý a třetí řádek. Rovnice rovnováhy proto mají tvar
+$$\nabla\cdot\vec s_1+f_1=0,\qquad\nabla\cdot\vec s_2+f_2=0,\qquad\nabla\cdot\vec s_3+f_3=0.$$
+Rozumíme-li divergencí tenzoru vektor sestavený z divergencí jednotlivých řádků, můžeme tyto tři rovnice zapsat jako jednu,
+$$\boxed{\nabla\cdot\sigma+\vec f=\vec 0}.$$
+
+Srovnejme to s rovnicí kontinuity. Stavovou veličinou je zde *hybnost*. Podle druhého Newtonova zákona je síla rovna časové změně hybnosti, a síla je tedy to, co hybnost do daného místa přivádí. Hustota $i$-té složky hybnosti je $\varrho v_i$, kde $\varrho$ je hustota materiálu a $v_i$ složka rychlosti. Pokud těleso v rovnováze není, součet sil působících na element se rovná změně jeho hybnosti a předchozí odvození dá (pro malé deformace)
+$$\frac{\partial(\varrho v_i)}{\partial t}=f_i-\nabla\cdot(-\vec s_i).$$
+To je rovnice kontinuity, ve které je zdrojem objemová síla $f_i$ a tokem vektor $-\vec s_i$. Pro těleso v klidu je levá strana nulová a dostáváme rovnici rovnováhy. **Rovnice statické rovnováhy jsou tedy stacionární rovnice kontinuity, jedna pro každou složku hybnosti. Roli toku mají řádky tenzoru napětí** (s opačným znaménkem).
+
+begintable
+
+||Vedení tepla|Mechanika|
+|:---|:---|:---|
+|Stavová veličina|vnitřní energie (skalár)|hybnost (vektor, tři složky)|
+|Tok|$\vec q$ (vektor)|$-\sigma$ (matice, v každém řádku tok jedné složky)|
+|Zdroje|zdroje tepla|objemové síly $\vec f$|
+|Stacionární rovnice|$-\nabla\cdot\vec q+\text{zdroje}=0$|$\nabla\cdot\sigma+\vec f=\vec 0$|
+|Příčina toku|gradient teploty|deformace $\varepsilon$ (gradient posunutí)|
+|Materiálový vztah|Fourierův zákon|Hookův zákon|
+
+caption:Srovnání rovnice vedení tepla a rovnice statické rovnováhy.
+
+endtable
+
+Znaménko minus je pouze věcí dohody. Tok počítáme kladně ve směru *ven* z tělesa, kdežto napětí udává sílu, kterou okolí působí *na* těleso, a tedy hybnost, která do něj přichází.
+
+Názorně si můžeme představit, že konstrukcí „protéká“ zatížení. Vstupuje v místě, kde působí vnější síly nebo tíha, prochází materiálem a odtéká do podpor. Kde objemové síly nepůsobí, je divergence každého řádku nulová a pole je nezřídlové. Zatížení se uvnitř materiálu nemůže ztratit ani vzniknout, může se jenom přesměrovat.
+
+### Příklady
+
+**Sloup zatížený vlastní tíhou.** Svislý sloup výšky $h$ z materiálu hustoty $\varrho$ stojí na podložce. Osa $x_2$ míří nahoru a platí $f_2=-\varrho g$. Jediné nenulové napětí je $\sigma_{22}$. Druhá rovnice rovnováhy se redukuje na
+$$\frac{\partial\sigma_{22}}{\partial x_2}=\varrho g.$$
+Na volném horním konci je napětí nulové a proto
+$$\sigma_{22}=-\varrho g(h-x_2).$$
+Napětí je záporné (tlak) a směrem dolů jeho velikost roste, protože se k toku přidávají další a další zdroje. Dole je $-\varrho gh$, což je tíha sloupu dělená jeho průřezem.
+
+**Proč je v ohýbaném trámu smyk.** V trámu z [minulé přednášky](../02/index.md) se napětí $\sigma_{11}$ podél vláken mění s polohou, u podpor je nulové a uprostřed rozpětí největší. Pokud vlastní tíhu zanedbáme, říká první rovnice ve dvou rozměrech, že
+$$\frac{\partial\sigma_{12}}{\partial x_2}=-\frac{\partial\sigma_{11}}{\partial x_1}.$$
+Pravá strana není nulová, a proto ani smykové napětí $\sigma_{12}$ nemůže být všude nulové. Zesiluje-li tok podél vláken, musí se odněkud doplňovat a přitéká napříč trámem jako smyk.
+
+Konkrétně nosníková teorie udává $\sigma_{11}=-\frac{M}{I}x_2$, kde $x_2$ měříme od středu výšky $h$, $I$ je kvadratický moment průřezu a $M=M(x_1)$ ohybový moment. Označíme-li $V=\frac{\mathrm dM}{\mathrm dx_1}$ (posouvající síla), je $\frac{\partial\sigma_{12}}{\partial x_2}=\frac VIx_2$. Horní a dolní povrch jsou volné, smykové napětí je na nich nulové, a proto
+$$\sigma_{12}=-\frac{V}{2I}\left(\frac{h^2}4-x_2^2\right).$$
+Smyk je největší uprostřed výšky a v místech s velkou posouvající silou, tedy u podpor. Přesně to ukázala simulace stropního trámu.
+
+### Co k výpočtu ještě chybí
+
+Rovnice rovnováhy jsou tři, ale neznámých komponent napětí je šest. Samotná rovnováha tedy k určení napětí obecně nestačí. Je to stejná situace jako u rovnice kontinuity, která sama neurčuje tok. U vedení tepla jsme přidali Fourierův zákon. Zde přidáme Hookův zákon, který vyjádří napětí pomocí tenzoru deformace, a tenzor deformace vyjádříme pomocí derivací posunutí. Dostaneme tři rovnice pro tři složky posunutí. Hookův zákon je v [přednášce o numerických metodách](../12/index.md), řešení výsledných rovnic v [případové studii o metodě konečných prvků](../mkp/index.md).
+
 ## Laplaceův operátor
 
 ```{prf:definition} Laplaceův operátor
@@ -502,5 +621,6 @@ $$ {S_S\frac{\partial h}{\partial t}=  \sigma + \nabla\cdot \bigl(kh\nabla h\big
 * U vektorového pole popisujícího tok nás zajímá, jestli tok nabírá na intenzitě nebo naopak slábne. Toto je skryto v pojmu divergence.
 * Formulováním bilance dávající do souvislosti intenzitu změny toku s vydatností zdrojů a s časovou změnou je možno formulovat matematické modely popisující transportní jevy. Nezáleží na charakteru přenášené veličiny, může se jednat o energii i o látku. Nezáleží ani na tom, pomocí jakého parametru množství přenášené tokem měříme. Výsledkem je rovnice kontinuity.
 * Rovnici kontinuity často spojujeme ještě s konstitutivním zákonem. Výsledným spojením je difuzní rovnice. 
+* I statická rovnováha je rovnicí kontinuity. Přenášenou veličinou je hybnost, zdrojem objemové síly a tokem (až na znaménko) řádky tenzoru napětí. Rovnice rovnováhy $\nabla\cdot\sigma+\vec f=\vec 0$ říká, že zatížení se v materiálu neztrácí, pouze se přenáší do podpor.
 * Difuzní rovnice je základním nástrojem pro popis transportu vody ve dřevě nebo v propustných vrstvách půdy. Je také základním nástrojem pro modelování vedení tepla, tj. například pro popis tepelného namáhání stěny domu, detailu okna či dveří, ulice v rozpáleném městě nebo krajiny, ve které jsou umístěny lesy, pole, města.
 

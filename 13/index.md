@@ -320,7 +320,7 @@ V
 tomto tvaru rovnice neobsahuje žádné konstanty a je to tvar, se kterým
 se pracuje ve většině matematických publikací. Reálnou rovnici vedení
 tepla převedeme do tohoto tvaru zavedením bezrozměrných veličin, což
-si ukážeme v následující přednášce. Teď si ukážeme, jak řešení rovnice
+jsme si ukázali v [první přednášce](../01/index.md). Teď si ukážeme, jak řešení rovnice
 vede na řešení LDR druhého řádu. Uvažujme pro jednoduchost okrajovou
 úlohu, kdy konce tyče jsou udržovány na nulové teplotě, tj. je-li tyč
 délky $l$ položena v ose $x$ tak, že levý konec je v počátku, platí pro

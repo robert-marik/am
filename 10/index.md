@@ -18,6 +18,13 @@
 
 -->
 
+```{admonition} Anotace
+
+* Budeme studovat rovnice a systémy, jejichž pravá strana nezávisí na čase. Naučíme se poznat chování řešení přímo z pravé strany rovnice, bez hledání vzorce pro řešení.
+* Najdeme stacionární body a rozhodneme o jejich stabilitě. Uvidíme, že při malé změně parametru může stabilní stav zmizet a chování modelu se náhle změní.
+* **Praktická úloha ze zpracování dřeva.** Známe přehřátí uvnitř menší hromady vlhkých pilin. *Jak velkou hromadu ještě můžeme navršit, aby se sama nevznítila?*
+```
+
 ```{admonition} Úmluva
 
 V celé přednášce budeme jako nezávislou proměnnou uvažovat čas
@@ -205,6 +212,42 @@ https://youtu.be/ccWuBp4kies
 $$\frac{\mathrm dT}{\mathrm dt}=R_{\text{in}}(T)-R_{\text{out}}(T),$$ kde $R_{\text{in}}$ a $R_{\text{out}}$ jsou funkce dané na obrázku. Vidíme tři průsečíky, tj. tři stacionární body. Uvažujme stacionární bod nejvíce napravo. Malá výchylka nahoru k větší teplotě nás posune do oblasti, kde převažuje vyzařování energie, $R_{\text{out}}$ je větší než $R_{\text{in}}$, pravá strana je záporná a teplota klesá zpět do stacionárního stavu. Podobně, malá výchylka směrem dolů způsobí nárůst a opět návrat do stacionárního stavu. Stacionární stav zcela vpravo je tedy stabilní. Podobně ukážeme, že stacionární stav odpovídající průsečíku zcela vlevo je také stabilní. Naopak, stacionární stav uprostřed je nestabilní, libovolná výchylka z tohoto stavu způsobí přechod systému do některého ze stabilních stavů. 
 
 [Online model.](http://user.mendelu.cz/marik/aromamath/Teplotni_bilance_Zeme.html)
+
+### Jak velká hromada pilin se sama vznítí?
+
+Ve vlhkých pilinách a štěpce žijí mikroorganismy, které při rozkladu dřeva uvolňují teplo. Malá hromada se mírně zahřeje a nic dalšího se nestane. Velká hromada ze stejného materiálu se může samovolně vznítit. Kde je hranice a proč je tak ostrá?
+
+```{figure} piliny.png
+Vlevo výroba tepla a ztráty. Malá hromada má stabilní a nestabilní stacionární bod, při kritické velikosti oba splynou a větší hromada nemá žádný. Vpravo vývoj teploty. Velká hromada je jenom o 10 % větší než kritická.
+```
+
+**Sestavení modelu.** Budeme předpokládat, že hromada má v celém objemu stejnou teplotu $T$. Okolí má teplotu $T_0$, objem hromady je $V$ a povrch $S$. Teplo přibývá v celém *objemu* a ztrácí se *povrchem*,
+$$c\varrho V\frac{\mathrm dT}{\mathrm dt}=Vp(T)-\alpha S(T-T_0).$$
+Ztráty jsou dány Newtonovým zákonem. Výkon $p(T)$ jednotky objemu s teplotou rychle roste, řekněme na dvojnásobek na každých $10\,{}^\circ\mathrm C$. To popisuje funkce
+$$p(T)=p_0e^{(T-T_0)/\vartheta},\qquad \vartheta=\frac{10\,{}^\circ\mathrm C}{\ln 2}\approx 14\,{}^\circ\mathrm C.$$
+
+**Bezrozměrný tvar.** Přehřátí měříme v násobcích $\vartheta$ a čas v násobcích $\frac{c\varrho V}{\alpha S}$, tj. zavedeme
+$$u=\frac{T-T_0}{\vartheta},\qquad \tau=\frac{\alpha S}{c\varrho V}t.$$
+Rovnice přejde do tvaru s jediným parametrem
+$$\frac{\mathrm du}{\mathrm d\tau}=\delta e^u-u,\qquad \delta=\frac{p_0}{\alpha\vartheta}\cdot\frac VS.$$
+Velikost hromady je schována v podílu $\frac VS$. Zvětšíme-li všechny rozměry dvakrát, vzroste objem osmkrát, povrch čtyřikrát a parametr $\delta$ dvakrát.
+
+**Stacionární body.** Na pravé straně je rozdíl výroby $\delta e^u$ a ztrát $u$.
+
+* **Malé $\delta$.** Grafy se protnou dvakrát. Dolní průsečík je stabilní: nad ním převažují ztráty, pod ním výroba. Hromada se zahřeje na mírně vyšší teplotu a na ní zůstane. Horní průsečík je nestabilní.
+* **Velké $\delta$.** Exponenciála leží celá nad přímkou. Žádný stacionární bod neexistuje, výroba stále převažuje a teplota roste bez omezení. (Ve skutečnosti do vznícení nebo do vyčerpání paliva či kyslíku.)
+* **Kritická hodnota.** Křivky se dotýkají, tj. mají společnou hodnotu i derivaci, $\delta e^u=u$ a $\delta e^u=1$. Odsud $u=1$ a $$\delta_{\text{krit}}=\frac 1e\approx 0{,}37.$$
+
+**Závěr.** Při překročení kritické velikosti stabilní stav *zmizí*. Je to stejná bifurkace jako u populace s nadměrným lovem. Těsně pod kritickou velikostí se hromada ustálí nejvýše na $u=1$, tedy na přehřátí $\vartheta\approx 14\,{}^\circ\mathrm C$. O něco větší hromada se neustálí vůbec. Zrádné je, že se zpočátku chová skoro stejně jako hromada bezpečná, jak ukazuje pravý obrázek.
+
+**Praktický odhad.** Měříme-li v menší hromadě ustálené přehřátí, umíme odhadnout, kolikrát větší hromada už bezpečná není. Pro přehřátí $3\,{}^\circ\mathrm C$ je $u_1=\frac{3}{14{,}4}\approx0{,}21$ a ze stacionární rovnice $\delta_1=u_1e^{-u_1}$. Protože je $\delta$ úměrné rozměru, je kritický rozměr
+$$\frac{\delta_{\text{krit}}}{\delta_1}=\frac{e^{u_1-1}}{u_1}\approx 2{,}2$$
+krát větší než rozměr měřené hromady. Druhé nebezpečí ukazuje nestabilní stacionární bod: i malá hromada se může vznítit, pokud ji navršíme z materiálu, který je už zahřátý nad tuto teplotu (čárkovaná křivka).
+
+```{prf:remark} meze modelu
+:nonumber:
+Skutečná hromada je uprostřed teplejší než na povrchu a teplo se k povrchu musí dostat vedením. Velká hromada se proto chladí hůře, než předpokládáme, a kritická velikost je menší. Závisí také na vlhkosti, provzdušnění a zhutnění a při vyšších teplotách mikroorganismy hynou a teplo dodávají chemické reakce. Vypočtený násobek je proto optimistický odhad a nenahrazuje předpisy o výšce hromad ani měření teploty uvnitř hromady.
+```
 
 ### Logistická diferenciální rovnice s predátory
 

@@ -6,6 +6,7 @@
 * Seznámíme se s pojmy potenciální pole, kmenová funkce a skalární potenciál. Tyto pojmy udávají, zda vektorové pole je či není možné obdržet jako výsledek výpočtu gradientu nějaké skalární funkce. Není to akademická otázka, ale odpověď má dalekosáhlé důsledky. Zjednodušeně řečeno, pokud je odpověď kladná, dají se některé úlohy místo ve vektorovém poli řešit v poli skalárním, což nese výrazné usnadnění.
 * S výše uvedenou problematikou souvisí pojem rotace vektorového pole, který si uvedeme jako další z diferenciálních operátorů vektorové analýzy.
 * Ukážeme si, že parciální derivace jsou vhodným nástrojem pro jakousi citlivostní analýzu. Seznámíme se v této souvislosti se zákonem šíření chyb.
+* **Praktická úloha z dřevostaveb.** Známe teploty na obou stranách nevyplněné dutiny ve stěně. *Může v ní vzduch stát v klidu a izolovat, nebo se musí dát do pohybu a přenášet teplo?* Odpoví rotace, aniž bychom museli proudění počítat.
 ```
 
 ```{admonition} Prerekvizity.
@@ -133,6 +134,35 @@ https://youtu.be/JChhJ4nDAtw
 * Dostředivé pole ubývající s libovolnou mocninou vzdálenosti má nulovou rotaci. Pro $$\vec F(x,y)=-\frac{x\vec \imath +y \vec \jmath}{(x^2+y^2)^n}$$ platí $$\nabla\times \vec F(x,y)=0.$$ [Online výpočet.](https://sagecell.sagemath.org/?z=eJyr0KnUybMtSyzSUK9QqFTIU9fk5XLTqNCp1LTV0K3Q16iIM9KujDPSjMvT0a1E4RoAVRZn5JdrQJTDeBoKKZlpaRpu0YaxYHGdCk1dqIgBVKRSU0FTrzgztyAnM60yPq00J0cDKAIAmQYn8A==&lang=sage)
 
 * Rotace pole kolmého na dostředivé pole závisí na mocnině, se kterou toto pole ubývá. Pro $$\vec F(x,y)=\frac{-y\vec \imath +x\vec \jmath}{(x^2+y^2)^n}$$ platí $$\nabla\times \vec F(x,y)=-\frac{2(n-1)}{(x^2+y^2)^n}\vec k.$$ Pro různé $n$ toto pole cirkuluje okolo počátku proti směru hodinových ručiček. Rotace (ve smyslu operátoru rotace) však může být kladná i záporná, což je určeno znaménkem výrazu $n-1$. Pokud bychom takovým polem nechali unášet drobný míček, v jednom případě by jej pole otáčelo po směru a v jiném případě proti směru hodinových ručiček. Pro $n=1$ by se míček neroztočil okolo vlastní osy vůbec, rotace je nulová. [Online výpočet.](https://sagecell.sagemath.org/?z=eJyr0KnUybMtSyzSUK9QqFTIU9fk5XLTqNCp1LTV0K3U16iIM9KujDPSjMvTqUDhGQAVFmfkl2tAVMN4GgopmWlpGm7RhrFgcZ0KTV2oiAFUpFJTQVOvODO3ICczrTI-rTQnRwMoAgB8XCfD&lang=sage) [Nakreslit online.](https://sagecell.sagemath.org/?z=eJztVNFOwjAUfV-yf7iJmLWzDIEXQjL_AoIhxJRRsLHrZtdp-_e2hQVZUJ-N3jXr3T1n3d3pSXlZV0qDbMvaAm1A1nHEj7WS6lpUWvBtVlufebwWOo78teeH3D1kbm4VQ2OCZmSGMcQRNZCDK2eHgiIcR55lXoqdz-PIlFwSMCU1BGzIbRneGE4JuBEmT3SI4CXXDhqPJgTus3EcNc_VO3rWpUDJQOa3zSC5FVQzgyTGYfkd28Nub5AhFs9BMd0qCWhoR8ik6eTOuhtOU4k7pu0xzXXii2KN4PqCfCY-hEZP3xeaupbvs0kcrcgjWZBlvt6QbgTpKgUGuHRiZ1RReWDosyphCTyPI3DhufaSe1atx_XBe72eER-ru3xtNpe1R1ezvdrC1ToVe9AyQLaDjtv72vI3ptDpfwkUlahUnmwT7O2QNUw_0aZmhUYJe22pSAgkO6qp0y05OSTsbJDw5npMj777bAsCYy_zj6b4DbbwGhRif5Tg3yHfOuQLj_Ts4c6MSTb9t8efsscHFNPTYw==&lang=sage)
+
+## Proč vzduch v dutině stěny nemůže stát v klidu
+
+Ve stěně dřevostavby zůstala nevyplněná svislá dutina. Z jedné strany ji ohřívá vytápěná místnost, z druhé ochlazuje venkovní vzduch. Vzduch je špatný vodič tepla, a proto by dutina mohla dobře izolovat. Podmínkou ale je, že vzduch stojí. Pomocí rotace ukážeme, že stát nemůže.
+
+```{figure} dutina.png
+Svislá dutina s různými teplotami. Tmavé šipky znázorňují tíhu jednotky objemu vzduchu, studený vzduch je těžší. Vlevo je rotace tohoto pole nenulová a vzduch cirkuluje (oranžové šipky). Vpravo je rotace nulová a tíhu může vyrovnat tlak.
+```
+
+**Podmínka klidu.** Osa $x$ míří od teplé strany ke studené, osa $y$ svisle vzhůru. Na jednotku objemu vzduchu o hustotě $\varrho$ působí tíha $$\vec f=0\,\vec\imath-\varrho g\,\vec\jmath$$ a síla od tlaku $-\nabla p$. V klidu musí být výslednice nulová, tj. $$\nabla p=\vec f.$$ Tíha by tedy musela být gradientem nějaké skalární funkce, tlaku.
+
+**Co musí splňovat gradient.** Rotace gradientu je vždy nulová. V rovině to plyne ze záměnnosti smíšených derivací (Schwarzova věta), protože pro $\nabla p=\left(\frac{\partial p}{\partial x},\frac{\partial p}{\partial y}\right)$ má jediná složka rotace, která by mohla být nenulová, hodnotu $$\frac{\partial}{\partial x}\frac{\partial p}{\partial y}-\frac{\partial}{\partial y}\frac{\partial p}{\partial x}=0.$$
+
+**Rotace tíhy.** Pro pole $\vec f$ je $P=0$ a $Q=-\varrho g$. Odsud
+$$\nabla\times\vec f=\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\vec k=-g\frac{\partial\varrho}{\partial x}\,\vec k.$$
+Směrem ke studené straně hustota vzduchu roste, derivace $\frac{\partial\varrho}{\partial x}$ je kladná a rotace je nenulová. Rovnici $\nabla p=\vec f$ proto nesplní žádná funkce $p$. **Ať se tlak v dutině rozloží jakkoliv, tíhu nevyrovná a vzduch se musí dát do pohybu.** Platí to při libovolně malém vodorovném rozdílu teplot.
+
+Znaménko rotace prozradí i směr. Rotace je záporná, vzduch se tedy otáčí po směru hodinových ručiček: u teplé strany stoupá, u studené klesá. Cestou přenáší teplo z teplé strany na studenou.
+
+**Co z toho plyne pro stavbu**
+
+* V úzké dutině proudění brzdí tření o stěny. Vzduch se sice pohybuje, ale tepla přenese málo. V široké dutině je proudění silnější a izolační účinek dutiny se širším rozměrem přestane zlepšovat.
+* Vláknitá izolace cirkulaci nezruší, protože rotace tíhy zůstává nenulová. Vzduch mezi vlákny má ale tak velký odpor, že přenos tepla prouděním je zanedbatelný. Vyplnit dutinu izolací tedy neznamená vyhnat z ní vzduch, ale znehybnit jej.
+* Mění-li se teplota jenom ve svislém směru, je $\frac{\partial\varrho}{\partial x}=0$ a rotace je nulová. Klid je možný. Je-li teplo nahoře, je tento klid i stabilní, a proto je tok tepla vodorovnou dutinou směrem dolů malý. Je-li teplo dole, leží těžší vzduch nad lehčím a při dostatečně velkém rozdílu teplot se klidový stav poruší.
+
+```{prf:remark} nulová rotace jako podmínka
+:nonumber:
+Úvaha je typickým použitím rotace. Neřešili jsme žádnou rovnici ani jsme nehledali rozložení tlaku. Stačilo vypočítat rotaci a zjistit, že hledaná funkce neexistuje.
+```
 
 <!--
 ## Rotace gradientu je nulový vektor

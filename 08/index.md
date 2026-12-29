@@ -12,6 +12,7 @@
   * dovednost posoudit existenci a jednoznačnost řešení, 
   * dovednost snížit transformací počet parametrů rovnice 
   * a až v poslední řadě najít řešení numericky nebo analytickou cestou.
+* **Praktická úloha z dřevostaveb.** Dřevěný strop se pod trvalým zatížením stále prohýbá a máme několik měření průhybu. *Zastaví se průhyb a na jaké hodnotě?*
 ```
 
 ```{admonition} Prerekvizity.
@@ -656,6 +657,35 @@ rovnici $$\frac{\mathrm{d}y}{\mathrm{d}x}=\varphi(x,y)$$ uvedenou výše a potom
 $g$ v okolí počáteční podmínky ohraničenou derivaci.
 ```
 
+
+## Kde se zastaví průhyb stropu?
+
+Dřevěný strop se po zatížení prohne okamžitě, ale tím to nekončí. Pod trvalým zatížením se průhyb měsíce a roky zvětšuje. Tomuto jevu se říká *dotvarování*. Průhyb jsme změřili třikrát ve stejných časových rozestupech. Dokážeme odhadnout, na jaké hodnotě se zastaví?
+
+```{figure} dotvarovani.png
+Odhad konečného průhybu ze tří měření ve stejných časových rozestupech.
+```
+
+**Sestavení modelu.** Nejjednodušší představa je, že průhyb $w$ směřuje ke konečné hodnotě $w_\infty$ a roste rychlostí úměrnou tomu, kolik do ní ještě zbývá,
+$$\frac{\mathrm dw}{\mathrm dt}=k(w_\infty-w),\qquad w(0)=w_1.$$
+Je to stejná rovnice jako u tepelné výměny. Konstanty $k$ ani $w_\infty$ ale neznáme.
+
+**Řešení.** Rovnice má konstantní řešení $w=w_\infty$. Pro $w<w_\infty$ separujeme proměnné,
+$$\int_{w_1}^{w}\frac{\mathrm ds}{w_\infty-s}=\int_0^tk\,\mathrm d\tau,\qquad -\ln\frac{w_\infty-w}{w_\infty-w_1}=kt,$$
+a odsud
+$$w(t)=w_\infty-(w_\infty-w_1)e^{-kt}.$$
+
+**Tři měření.** Průhyby $w_1$, $w_2$, $w_3$ změříme v časech $0$, $\Delta t$ a $2\Delta t$. Zbývající vzdálenost do konečné hodnoty se za každý interval vynásobí stejným číslem $q=e^{-k\Delta t}$. Stejným číslem se proto násobí i přírůstky $d_1=w_2-w_1$ a $d_2=w_3-w_2$, tj. $q=\frac{d_2}{d_1}$. Ze vztahu $d_1=(w_\infty-w_1)(1-q)$ potom plyne
+$$\boxed{w_\infty=w_1+\frac{d_1}{1-q}=w_1+\frac{d_1^2}{d_1-d_2}}.$$
+Rychlost $k$ jsme k tomu nepotřebovali a nemusíme znát ani materiál a zatížení stropu.
+
+**Příklad.** Naměřili jsme průhyby $12$, $14$ a $15\,\mathrm{mm}$. Přírůstky jsou $d_1=2$ a $d_2=1$ a model předpovídá $$w_\infty=12+\frac{2^2}{2-1}=16\,\mathrm{mm}.$$
+
+**Jak odhadu věřit**
+
+* *Přesnost měření.* Ve jmenovateli je rozdíl dvou malých čísel. Kdyby třetí měření vyšlo o pouhé $0{,}2\,\mathrm{mm}$ jinak, dostali bychom $17{,}0$ nebo $15{,}3\,\mathrm{mm}$. Citlivost umíme posoudit zákonem šíření chyb z [přednášky 4](../04/index.md). Pomůže delší rozestup mezi měřeními.
+* *Platnost modelu.* Skutečné dotvarování ovlivňuje vlhkost a její kolísání a nemusí mít jedinou rychlost. Odhad je proto vhodné ověřit čtvrtým měřením. Model pro ně předpovídá přírůstek $qd_2$.
+* *Varování.* Pokud $d_2\geq d_1$, průhyb se nezpomaluje a model žádnou konečnou hodnotu nedá. Takový strop musí co nejdříve posoudit statik.
 
 ## Redukce parciální diferenciální rovnice na obyčejnou
 

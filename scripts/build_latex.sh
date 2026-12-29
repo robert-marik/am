@@ -1,7 +1,7 @@
 # Build book by sphinx. Jupyterbook does not (probably) work well with double dollas 
 directory=../_build/pdf
 
-sphinx-build ../ $directory -b latex
+sphinx-build -D project=Python ../ $directory -b latex
 
 cp prednasky_definice.tex $directory/
 cp cviceni_definice.tex $directory/

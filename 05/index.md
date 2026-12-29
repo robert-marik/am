@@ -6,6 +6,7 @@
 * Zaměříme se na křivkový integrál druhého druhu. V cizojazyčné literatuře je tento integrál nazývaný též integrál vektorového pole. Umožňuje vypočítat práci nebo obecně potenciál a tím přejít (pokud to jde) ke skalárnímu popisu pole namísto vektorového. Tím se popis studovaných systémů zjednoduší.
 * Další aplikací křivkového integrálu druhého druhu je tok vektorového pole křivkou. Ten využijeme později při makroskopické formulaci bilance stavové veličiny a při odvození difuzní rovnice v integrálním tvaru.
 * Motivací pro zavedení křivkového integrálu druhého druhu je i výpočet [toku přes hranici množiny.](http://user.mendelu.cz/marik/aromamath/Krivkovy_integral.html)
+* **Praktická úloha z dřevostaveb.** Známe výšku domu a teplotu uvnitř a venku. *Jaký tlak žene vzduch netěsnostmi, kterými z nich uniká vlhký vzduch do konstrukce a záleží na tom, kudy uvnitř domu proudí?*
 ```
 
 ```{admonition} Prerekvizity
@@ -351,6 +352,34 @@ manimp:integracni_cesta|Křivkový integrál může a nemusí záviset na integr
   $$\oint_{\partial\Omega}x\mathrm{d}y\qquad\text{a}\qquad\oint_{\partial\Omega}y\mathrm{d}x$$
   udává (až na případné znaménko) obsah množiny $\Omega$. Na tomto principu fungují planimetry.
 * Figuruje v integrálním tvaru Maxwellových rovnic. Je možné jej využít například k [pohodlnému výpočtu magnetického pole v okolí přímého vodiče](https://robert-marik.github.io/slovni_ulohy/#k%C5%99ivkov%C3%BD-integr%C3%A1l).
+
+## Jaký tlak žene vzduch netěsnostmi domu
+
+V zimě je v domě teplý a lehký vzduch, venku studený a těžký. Má-li dům netěsnost dole i nahoře, vzduch jím sám od sebe proudí. Říká se tomu *komínový efekt*. Křivkovým integrálem druhého druhu vypočítáme tlak, který toto proudění pohání.
+
+```{figure} komin.png
+Vlevo uzavřená křivka $C$, která vede uvnitř domu vzhůru a venku dolů. Vpravo rozdíl tlaků mezi vnitřní a vnější stranou stěny pro stejně velké netěsnosti dole a nahoře, výšku $6\,\mathrm m$ a teploty $20\,{}^\circ\mathrm C$ uvnitř a $-10\,{}^\circ\mathrm C$ venku.
+```
+
+Na jednotku objemu vzduchu působí tíha $$\vec f=0\,\vec\imath-\varrho g\,\vec\jmath,$$ kde hustota $\varrho$ má uvnitř hodnotu $\varrho_i$ a venku hodnotu $\varrho_e>\varrho_i$. Vypočteme práci této síly po uzavřené křivce $C$ z obrázku. Protože pracujeme se silou na jednotku objemu, vyjde práce na jednotku objemu, a ta má rozměr tlaku ($\mathrm J/\mathrm m^3=\mathrm{Pa}$).
+
+* **Uvnitř vzhůru.** Úsečka má parametrizaci $\vec r(t)=x_1\vec\imath+t\,\vec\jmath$, $t\in[0,H]$, a tedy $\frac{\mathrm d\vec r}{\mathrm dt}=\vec\jmath$. Příspěvek je $$\int_0^H(-\varrho_i g)\,\mathrm dt=-\varrho_i gH.$$
+* **Venku dolů.** Procházíme stejnou výšku opačným směrem, integrál proto mění znaménko a příspěvek je $+\varrho_e gH$.
+* **Vodorovné úseky.** Síla je kolmá k posunutí, skalární součin je nulový a úseky nepřispívají.
+
+Celkem
+$$\oint_C\vec f\,\mathrm d\vec r=(\varrho_e-\varrho_i)gH=\Delta p.$$
+
+Práce po uzavřené křivce není nulová. Tíha vzduchu s proměnnou hustotou tedy není potenciální pole, což je v souladu s [minulou přednáškou](../04/index.md), kde jsme zjistili, že její rotace je při vodorovné změně teploty nenulová. Tlak naopak potenciální je, je to $\nabla p$, a po uzavřené křivce nevykoná žádnou práci. Celý přebytek $\Delta p$ se proto spotřebuje na protlačení vzduchu netěsnostmi.
+
+**Na čem tlak závisí.** Křivku můžeme uvnitř domu vést schodištěm, šachtou nebo škvírou za obkladem. Vodorovné posuny nepřispívají a výsledek je stejný. Rozhoduje jenom *výška* mezi netěsnostmi a *rozdíl hustot*. Dvojnásobně vysoký dům má dvojnásobný hnací tlak.
+
+**Příklad.** Pro hustotu vzduchu za běžného tlaku platí přibližně $\varrho=\frac{353}{T}$, kde $T$ je teplota v kelvinech a $\varrho$ vychází v $\mathrm{kg}/\mathrm m^3$. Pro $20\,{}^\circ\mathrm C$ uvnitř a $-10\,{}^\circ\mathrm C$ venku je $\varrho_i\approx1{,}20$ a $\varrho_e\approx 1{,}34$. Pro $H=6\,\mathrm m$ dostáváme $$\Delta p\approx 0{,}137\cdot 9{,}81\cdot 6\approx 8\,\mathrm{Pa}.$$ To není mnoho, ale působí nepřetržitě celou zimu.
+
+**Co z toho plyne pro stavbu**
+
+* Dole je uvnitř podtlak a netěsnostmi se nasává studený vzduch. Nahoře je přetlak a netěsnostmi uniká teplý a vlhký vzduch. V chladné části konstrukce z něj může kondenzovat voda. Netěsnost u stropu nebo ve střeše je proto pro dřevěnou konstrukci nebezpečnější než stejná netěsnost u podlahy.
+* Stejný jev využíváme ve větrané mezeře za fasádou. Slunce ohřeje vzduch v mezeře, ten stoupá a odvádí vlhkost. Mezera proto musí mít otvor dole i nahoře.
 
 ## Shrnutí: vlastnosti křivkových integrálů
 

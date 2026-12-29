@@ -13,6 +13,7 @@
 * Naučíme se sledovat rychlost, s jakou se mění veličina, která je objektem našeho zájmu. 
 * U veličin závisejících na několika parametrech budeme schopni sledovat reakci těchto veličin na změny parametrů. Například u teploty můžeme v daném místě sledovat změnu teploty v čase, nebo můžeme v daném čase sledovat změnu teploty s polohou. 
 * Aparát využijeme k tomu, že z fyzikálních zákonů sestavíme *rovnici vedení tepla*. Rovnice vedení tepla je jednou z nejdůležitějších rovnic matematické fyziky. Jedná se o matematický model umožňující jednak modelování přenosu tepla a jednak kontrolu toho, že fyzikální zákony vedoucí k formulaci této rovnice správně vystihují realitu.
+* Osvojíme si dovednost *nondimenzionalizace*. Naučíme se zvolit jednotky tak, aby z rovnice vedení tepla zmizely všechny parametry. Bez řešení rovnice potom poznáme, jak doba prohřívání závisí na tloušťce a na materiálu. To nám umožní předpovědět dobu prohřívání stěnového panelu z masivního dřeva jiné tloušťky nebo z jiného materiálu, aniž bychom museli měření opakovat. Stejně se můžeme ptát na dobu sušení silnějšího hranolu.
 ````
 
 ```{admonition} Prerekvizity
@@ -64,6 +65,7 @@ $$y', \quad \frac{\mathrm dy}{\mathrm dx}, \quad \frac{\mathrm d}{\mathrm dx}y$$
 Derivace derivace je rychlost s jakou se mění rychlost změny a nazývá se druhá derivace. Je označována nejčastěji některým z následujících způsobů. $$y'',\quad  \frac{\mathrm d^2y}{\mathrm dx^2}, \quad\frac{\mathrm d^2}{\mathrm dx^2}y.$$
 
 ````{prf:remark} Newtonův zákon tepelné výměny
+:class: dropdown
 :nonumber:
  
  ```{figure} karibu.jpeg 
@@ -96,7 +98,9 @@ Protože tvar rovnic s derivacemi má naprostá většina fyzikálních zákonů
 
 
 ```{prf:remark} logistický růst populace
+:class: dropdown
 :nonumber:
+
  Je-li $x(t)$ velikost populace živočichů, je $\frac{\mathrm dx}{\mathrm dt}$ změna této velikosti za jednotku času. Častým modelem reálné situace je modelování pomocí logistické rovnice $$\frac{\mathrm dx}{\mathrm dt}=r x \left(1-\frac xK\right).$$ V této rovnici vystupuje celková nosná kapacita prostředí $K$ a rovnice vyjadřuje, že rychlost růstu je úměrná velikosti populace a volné kapacitě prostředí. Volnou kapacitu prostředí počítáme jako doplněk obsazené části prostředí do sta procent. Obsazenou část prostředí počítáme jako podíl velikosti populace a nosné kapacity prostředí.
 ```
 
@@ -105,6 +109,8 @@ Protože tvar rovnic s derivacemi má naprostá většina fyzikálních zákonů
 
 ````{prf:remark} pohybová rovnice
 :nonumber:
+:class: dropdown
+
 ```{figure} kocka.jpeg
  Při pádu kočky z okna je kritická výška sedmého patra. Čím je toto patro speciální?
 ``` 
@@ -202,8 +208,9 @@ proměnné. Ostatní proměnné, podle kterých se nederivuje, mají  vlastně r
  Pokud sledujeme vývoj a rozložení teploty na dvourozměrné tepelně vodivé desce, je teplota (udávaná například ve stupních Celsia) funkcí tří proměnných: jedna proměnná je čas $t$ a dvě proměnné $x$ a $y$ jsou souřadnice v rovině.  Tedy $T=T(t,x,y).$ Parciální derivace $\frac{\partial T}{\partial t}$ udává, jak rychle (například ve stupních Celsia za hodinu) roste v daném místě teplota. V různých částech desky může být tato veličina jiná a vždy se vztahuje k danému bodu. Může se měnit i v čase, například deska v prostředí s konstantní teplotou postupně dospěje do stavu se stacionárním rozložením teploty, kdy teplota v žádném místě ani neroste ani neklesá a parciální derivace podle času je nulová. Derivace $\frac{\partial T}{\partial x}$ udává jak prudce (například ve stupních Celsia na centimetr) roste teplota ve směru osy $x$. 
 ```
 
-
-## Interpretace parciální derivace, vedení tepla  v 1D
+```{prf:remark} Interpretace parciální derivace, vedení tepla  v 1D
+:nonumber:
+:class: dropdown
 
 Studujme vedení tepla v jednorozměrné tyči. Teplota $T$ je funkcí dvou proměnných: polohy $x$ a času $t$. Tedy $T=T(t,x).$ Parciální derivace $\frac{\partial T}{\partial t}$ udává, jak rychle (například ve stupních Celsia za hodinu) roste v daném místě teplota. V různých částech tyče může být tato veličina jiná a vždy se vztahuje k danému bodu. Přirozeně se mění i v čase. Například v prostředí s konstantní teplotou postupně systém dospěje do stavu se stacionárním rozložením teploty, kdy teplota v žádném místě ani neroste ani neklesá a parciální derivace podle času je nulová. Derivace $\frac{\partial T}{\partial x}$ udává jak prudce roste teplota ve směru osy $x$. Tato derivace může být vyjádřena například ve stupních Celsia na centimetr.
 
@@ -222,8 +229,13 @@ Studujme vedení tepla v jednorozměrné tyči. Teplota $T$ je funkcí dvou prom
     například hodnotě $-2^{\circ}\mathrm{C}/\mathrm{cm}$, znamená to,
     že ve směru osy $x$ teplota klesá takovou rychlostí, že na
     centimetru délky tyče klesne o dva stupně Celsia.
+```
 
-## Interpretace parciálních derivací, brzdná dráha
+
+
+````{prf:remark} Interpretace parciálních derivací, brzdná dráha
+:nonumber:
+:class: dropdown
 
 https://youtu.be/UE_nkyDe7bw
 
@@ -266,7 +278,11 @@ dráha vychází v metrech.
 
 \fi
 
-## Interpretace parciálních derivací, pohyb ještěrky
+````
+
+````{prf:remark} Interpretace parciálních derivací, pohyb ještěrky
+:nonumber:
+:class: dropdown
 
 https://youtu.be/lk-LRBKth3Q
 
@@ -296,11 +312,13 @@ a pro výše uvažované hodnoty dostáváme $$\frac{\partial E}{\partial m}(400
 
 ww:problems/parcialni_derivace/povrch_tela.pg
 
-\iffalse
-
-## Využití parciálních derivací, ochrana želv
+````
 
 \iffalse
+
+````{prf:remark} Využití parciálních derivací, ochrana želv
+:nonumber:
+:class: dropdown
 
 <div class='obtekat'>
 
@@ -310,7 +328,6 @@ ww:problems/parcialni_derivace/povrch_tela.pg
 
 </div>
 
-\fi
 
 V [publikaci](https://www.jstor.org/stable/1939225)  Deborah T. Crouse, Larry B. Crowder, Hal Caswell: A Stage-Based Population Model for Loggerhead Sea Turtles and Implications for Conservation, Ecology, Vol. 68, No. 5 (Oct., 1987), pp. 1412-1423 je představen model populace želvy Karety obecné, kdy je populace rozdělena do sedmi vývojových stadií a jsou sledovány počty jedinců v jednotlivých stadiích. Funkce popisující vývoj v dalším období na základě situace v období předchozím je funkcí sedmi proměnných a je možné ji maticově vyjádřit ve tvaru $$N(t+1)=AN(t),$$ kde $N(t)$ je sedmirozměrný vektor obsahující velikosti jednotlivých populačních tříd a $A$ je projekční matice modelující vývoj populace. Má tvar$$ A=\begin{pmatrix}
   0   &   0   &   0   &   0   & 127   &   4   &  80   \\
@@ -323,9 +340,11 @@ V [publikaci](https://www.jstor.org/stable/1939225)  Deborah T. Crouse, Larry B.
 \end{pmatrix}$$ 
 V této matici jsou zohledněny počty potomků želv v plodné fázi, pravděpodobnost přechodu želv do následující vývojové fáze a pravděpodobnost setrvání ve stávající vývojové fázi. Tato čísla se mění v závislosti na tom, kolik má želva nepřátel, jak složité je pro ni přežít, jak obtížné je pro ni se rozmnožovat. Například vysoká čísla v prvním řádku značí, že želvy mají hodně potomků. Číslo v prvním řádku a předposledním sloupci je menší, protože v tomto předposledním stadiu je želva jenom jeden rok a má málo potomků. Dynamika růstu populace je dána dominantní vlastní hodnotou matice. Tuto vlastní hodnotu označíme $\lambda$. Velikost populace roste přibližně geometrickou řadou s kvocientem $\lambda$. Pokud je tato hodnota větší než jedna, velikost populace roste, v opačném případě populace vymírá. Pro uvedenou matici je $\lambda=0.95$ a populace se tedy mezi jednotlivými obdobími snižuje o pět procent. Hodnota $\lambda$ závisí na třinácti nenulových komponentách matice $A$ a je tedy funkcí třinácti proměnných. Pokud označíme prvky matice $A$ jako $a_{ij}$, je pro biology nesmírně zajímavá veličina $\frac{\partial \lambda}{\partial a_{ij}}$, která udává citlivost koeficientu řídícího růst populace na velikosti komponent matice $A$. Ještě častěji se pracuje s relativní změnou a v tomto případě sledujeme veličinu $\frac{a_{ij}}{\lambda}\frac{\partial \lambda}{\partial a_{ij}},$ která se nazývá elasticita a je bez jednotky. Proto se udává v procentech. Jedná se tedy o třináct parciálních derivací a třináct elasticit (pracujeme jenom s nenulovými komponentami matice). Je pozoruhodné, že hodnoty elasticity spojené s rozmnožováním a přežíváním vajíček a mláďat jsou řádově jednotky procent, ale hodnoty spojené s dospíváním jsou přes deset procent. To znamená, že pro ochranu populace je důležité nepodcenit ochranu dospívajících větších želv. Ochrana vajíček a čerstvě narozených želv má na celkovou kondici malý vliv a posílení těchto parametrů sama o sobě k udržení populace želv nestačí. Proto bylo vyvinuto zařízení [Turtle excluder device](https://en.wikipedia.org/wiki/Turtle_excluder_device), které umožní větším želvám uniknout z rybářských sítí a zvýší tak jejich šanci na přežití.
 
+```
+
 \fi
 
-## Linearita parciální derivace
+### Linearita parciální derivace
 
 Následující poznámka je nenápadná a přirozená, protože je analogií stejného tvrzení pro obyčejné derivace. Má však mimořádnou důležitost, protože udává vlastnost, které se můžeme držet při studiu rovnic s derivacemi. Stejné věty zformulujeme i u dalších operací s funkcemi a později se je naučíme využívat.
 
@@ -423,7 +442,7 @@ ww:problems/parcialni_derivace/rovnice_vedeni_tepla_interpretace.pg
 **Numerické modelování.**
 Rovnici je možno použít k simulaci časového vývoje teploty například [takto.](https://gist.github.com/robert-marik/afa6114fe765b607ddd0c3733840e40a) (Pokud si rozkliknete odkaz, neuvidíte rovnici s počátečními podmínkami a příkaz k jejímu vyřešení, ale poměrně dlouhý kód převádějící řešení rovnice vedení tepla na řešení vhodné soustavy lineárních rovnic. V tomto případě se čtyřicetkrát řeší soustava 100 rovnic o 100 neznámých. V inženýrsky zajímavých aplikacích bývají takových rovnic tisíce.)
 
-## Druhá derivace
+### Druhá derivace
 
 https://youtu.be/vJVRrik3EAw
 
@@ -437,6 +456,36 @@ $$\rho c\frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\left(k\frac{
 konstantní, redukuje se rovnice na rovnici
 $$\rho c\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2},$$
 ve které figuruje druhá derivace podle polohy.
+
+### Bezrozměrná rovnice vedení tepla
+
+Rovnice vedení tepla s konstantními koeficienty obsahuje materiálové konstanty $\rho$, $c$, $k$ a do úlohy dále vstupuje tloušťka materiálu a zadané teploty. Vhodnou volbou jednotek je možné všechny tyto parametry z úlohy odstranit. Tento postup se nazývá *nondimenzionalizace*, protože nové veličiny nemají fyzikální jednotku.
+
+Uvažujme desku tloušťky $L$, která má na začátku všude teplotu $T_0$. Od času $t=0$ udržujeme oba její povrchy na teplotě $T_1$. Teplota v desce splňuje rovnici a podmínky
+$$\rho c\frac{\partial T}{\partial t} = k \frac{\partial^2 T}{\partial x^2},\quad T(x,0)=T_0,\quad T(0,t)=T(L,t)=T_1.$$
+
+Polohu budeme měřit v násobcích tloušťky desky a teplotu na stupnici, kde počáteční teplotě odpovídá nula a teplotě povrchu jednička. Čas zatím vydělíme konstantou $t_0$, kterou vhodně zvolíme později. Zavedeme tedy veličiny
+$$X=\frac xL,\quad u=\frac{T-T_0}{T_1-T_0},\quad \tau=\frac t{t_0}.$$
+Platí $T=T_0+(T_1-T_0)u$. Derivace konstanty $T_0$ je nulová, konstantu $T_1-T_0$ je možné vytknout a podle pravidla pro derivaci složené funkce každá derivace podle $x$ přidá faktor $\frac 1L$ a derivace podle $t$ faktor $\frac 1{t_0}$. Proto
+$$\frac{\partial T}{\partial t}=\frac{T_1-T_0}{t_0}\frac{\partial u}{\partial \tau}\quad\text{a}\quad \frac{\partial^2 T}{\partial x^2}=\frac{T_1-T_0}{L^2}\frac{\partial^2 u}{\partial X^2}.$$
+Druhá mocnina tloušťky $L$ pochází z toho, že podle polohy derivujeme dvakrát. Po dosazení do rovnice vedení tepla se rozdíl teplot $T_1-T_0$ zkrátí a po úpravě dostáváme
+$$\frac{\partial u}{\partial \tau}=\frac{k t_0}{\rho c L^2}\,\frac{\partial^2 u}{\partial X^2}.$$
+Zvolíme-li $t_0=\frac{\rho c L^2}{k}$, je koeficient na pravé straně roven jedné a úloha má tvar
+$$\frac{\partial u}{\partial \tau}=\frac{\partial^2 u}{\partial X^2},\quad u(X,0)=0,\quad u(0,\tau)=u(1,\tau)=1,\qquad\text{kde}\quad \tau=\frac{k t}{\rho c L^2}.$$
+
+Tato úloha *neobsahuje žádné parametry*. Stačí ji vyřešit jednou a řešení platí pro desku z libovolného materiálu, libovolné tloušťky a pro libovolné teploty $T_0$ a $T_1$. Vlastnosti konkrétní desky se projeví až při zpětném přepočtu bezrozměrného času $\tau$ na skutečný čas
+$$t=\frac{\rho c}{k}L^2\tau.$$
+
+```{prf:remark} dvojnásobně tlustá deska se prohřívá čtyřikrát pomaleji
+:nonumber:
+Dosažení určitého stupně prohřátí, například okamžik, kdy teplota uprostřed desky urazí polovinu cesty od $T_0$ k $T_1$, nastane pro všechny desky ve stejném bezrozměrném čase $\tau$. Skutečný čas je proto úměrný *druhé mocnině* tloušťky. **Deska ze stejného materiálu, ale s dvojnásobnou tloušťkou, se za stejných podmínek prohřívá čtyřikrát pomaleji.** Trojnásobně tlustá deska se prohřívá devětkrát pomaleji.
+```
+
+**Příklad.** Z řešení bezrozměrné úlohy vychází, že střed desky urazí polovinu cesty k teplotě povrchu v čase $\tau\approx 0.095$. Pro dřevo s hodnotami $k=0.15\,\mathrm{W}\,\mathrm{m}^{-1}\,\mathrm{K}^{-1}$, $\rho=500\,\mathrm{kg}\,\mathrm{m}^{-3}$ a $c=1600\,\mathrm{J}\,\mathrm{kg}^{-1}\,\mathrm{K}^{-1}$ to u desky tloušťky $2\,\mathrm{cm}$ trvá přibližně $3.4$ minuty, u desky tloušťky $4\,\mathrm{cm}$ už přibližně $13.5$ minuty.
+
+Podstatný je předpoklad, že povrch desky má ihned teplotu $T_1$, tj. že prohřívání brzdí pouze vedení tepla uvnitř materiálu. Pokud děj významně zpomaluje i přestup tepla z okolí do povrchu desky, zůstane v úloze jeden bezrozměrný parametr (Biotovo číslo) a dvojnásobná tloušťka prodlouží prohřívání méně než čtyřikrát.
+
+Stejnou rovnicí se řídí i difuze, například pohyb vlhkosti ve dřevě. Stejná úvaha proto platí i pro dobu sušení, pokud je sušení řízeno difuzí uvnitř materiálu. V publikaci P. Horáček, Fyzikální a mechanické vlastnosti dřeva I je zavedena [bezrozměrná vlhkost, bezrozměrný čas a bezrozměrná vzdálenost](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9180;lang=cz) na straně 61 pro rovnici popisující difuzi a [charakteristická délka, Biotovo číslo (bezrozměrná tepelná vodivost) a bezrozměrná teplota, bezrozměrný čas a bezrozměrná vzdálenost](https://is.mendelu.cz/eknihovna/opory/zobraz_cast.pl?cast=9182;lang=cz) pro rovnici popisující vedení tepla na stranách 88 a 89.
 
 ### Fisherova–KPP rovnice
 
@@ -452,7 +501,7 @@ ve které figuruje druhá derivace podle polohy.
 
 \fi
 
-Analogický postup jako u vedení tepla funguje pro libovolný transportní děj. Používá se například pro model šíření živočišného druhu v životním prostředí nebo šíření genu v populaci. Ukážeme si zde lineární verzi pro jednorozměrné životní prostředí, například podél řeky. Vícerozměrné zobecnění si uvedeme na konci semestru. 
+Analogický postup jako u vedení tepla funguje pro libovolný transportní děj. Používá se například pro model šíření živočišného druhu v životním prostředí nebo šíření genu v populaci. Ukážeme si zde verzi pro jednorozměrné životní prostředí, například podél řeky. Vícerozměrné zobecnění si uvedeme na konci semestru. 
 
 Tento model se nazývá Fisherova–KPP rovnice a jedná se vlastně o rovnici vedení tepla, do které jsou doplněny zdroje. 
 
@@ -652,5 +701,6 @@ Vzhledem k této větě existují jenom tři druhé parciální derivace. Je ted
 * Příroda funguje tak, že děj v daném okamžiku probíhá rychlostí související s aktuálními hodnotami veličin, které mají na děj vliv. Potřebujeme tedy nástroj pro měření rychlosti. Tím je derivace. V případě, kdy výsledek je ovlivněn více vstupními daty, máme funkci více proměnných a parciální derivace, kdy sledujeme vliv každé vstupní veličiny samostatně.
 * Přírodní zákony jsou formulovány buď přibližně, pomocí součinů, podílů a průměrných rychlostí, nebo přesně pomocí derivací a okamžitých rychlostí. Nám jde o detailní popis, tj. o přesnou formulaci.
 * Kvalitativní představa může být, že teplo teče do studenějšího místa a v místě, kam se dodává teplo, roste teplota. Toto je pouze hrubý model. Pomocí parciálních derivací tento děj umíme namodelovat kvantitativně. Můžeme si tak sestrojit model, porovnat s experimentem a přesvědčit se, že naše metody kvantitativního vyjádření fyzikálních zákonů jsou správné. Tím si potvrzujeme, že jsou správné naše představy o fungování materiálů.
+* Vhodnou volbou jednotek je možné z rovnice vedení tepla odstranit všechny parametry. Bez řešení rovnice tak zjistíme, že doba prohřívání je úměrná druhé mocnině tloušťky, tj. dvojnásobně tlustá deska se prohřívá čtyřikrát pomaleji.
 * V praxi často derivace počítáme pro funkce dané tabulkou. V tomto případě používáme numerickou aproximaci derivace. Nejčastěji pomocí centrální diference.
 

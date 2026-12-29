@@ -99,6 +99,8 @@ figcaption {font-size: 60%;}
 
 .admonition figure {max-width:50%; float:right;}
 .cviceni figure {max-width:50%; float:right;}
+/* Uvnitr .obtekat uz je sirka omezena, podruhe ji nezmensovat */
+.admonition .obtekat figure, .cviceni .obtekat figure {max-width:100%; float:none;}
 
 .toggle-hidden figure {display:none;}
 
@@ -110,9 +112,7 @@ figcaption {font-size: 60%;}
 .bd-header-announcement {background-color: #C00 !important;}
 .bd-header-announcement a {color:white !important;}
 
-.bd-sidebar-secondary {display: none;}
 .bd-main .bd-content .bd-article-container {max-width: 100%;}
-.secondary-toggle {display:none;}
 
 .extra_footer img {display: inline-block;}
 
@@ -128,3 +128,9 @@ div.algorithm p.admonition-title {background-color: lightyellow;}
 
 .bd-footer-content__inner {width:100%;}
 .utterances {max-width: 100%;}
+
+/* Schovavani praveho sidebaru na sirokem okne, viz custom.js */
+@media (min-width: 1200px) {
+  .bd-header-article button.sidebar-toggle.secondary-toggle {display: flex;}
+  html.bez-praveho-sidebaru .bd-sidebar-secondary {display: none;}
+}

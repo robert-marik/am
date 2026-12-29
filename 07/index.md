@@ -4,6 +4,7 @@
 
 * V přednášce se seznámíme s nástrojem, který umožňuje převádět mezi sebou křivkové a dvojné integrály. To využijeme později při makroskopické formulaci bilance stavové veličiny a při odvození difuzní rovnice v integrálním tvaru.
 * Dále se seznámíme s vektorovou obdobou Newtonovy-Leibnizovy věty. Naučíme se počítat křivkový integrál druhého druhu pomocí rozdílu potenciálu v koncových bodech. Tato možnost není k dispozici automaticky (pouze pro vektorová pole s nulovou rotací, pro která existuje kmenová funkce), ale pokud je možné touto cestou jít, bývá to velké ulehčení.
+* **Praktická úloha z dřevostaveb.** Známe zatížení a tíhu stěny s okny, ale neznáme napětí uvnitř. *Jakou silou stěna tlačí na základ a jakou vodorovnou sílu musí při větru přenést její kotvení?*
 ```
 
 ```{admonition} Prerekvizity.
@@ -277,4 +278,35 @@ $$\vec J=-D\nabla u$$
 obdržet difuzní rovnici
 \dm$$\frac{\partial u}{\partial t}= \sigma+\nabla\cdot (D\nabla u).$$
 
+## Jakou silou tlačí stěna na základ
 
+Stěna dřevostavby má sloupky, opláštění, izolaci a otvory pro okna. Napětí uvnitř je složité a bez počítače je neurčíme. Přesto umíme přesně říct, jakou celkovou silou stěna tlačí na základ. Stačí přejít od lokálního tvaru rovnice rovnováhy ke globálnímu, stejně jako jsme to před chvílí udělali s rovnicí kontinuity.
+
+Stěnu si představíme jako rovinnou oblast $\Omega$, osa $x$ je vodorovná a osa $y$ míří svisle vzhůru. Síly a napětí vztahujeme na jednotku tloušťky stěny. V každém bodě stěny platí rovnice statické rovnováhy z [přednášky 3](../03/index.md). Pro svislý směr má tvar
+$$\nabla\cdot\vec s_2+f_2=0,$$
+kde $\vec s_2=(\sigma_{21},\sigma_{22})$ je druhý řádek tenzoru napětí a $f_2=-\varrho g$ je tíha jednotky objemu. Rovnici zintegrujeme přes celou stěnu a na divergenci použijeme Greenovu větu ve tvaru pro tok křivkou,
+$$\oint_{\partial\Omega}-\sigma_{22}\,\mathrm dx+\sigma_{21}\,\mathrm dy+\iint_\Omega f_2\,\mathrm dx\mathrm dy=0.$$
+Křivkový integrál je celková svislá síla, kterou na stěnu působí okolí přes její hranici. Projdeme hranici po částech.
+
+* **Svislé volné okraje** nikdo nezatěžuje a příspěvek je nulový.
+* **Okraje oken** jsou také nezatížené a nepřispívají. (Oblast s otvorem rozdělíme na části bez otvorů a věty sečteme. Příspěvky společných hranic se vyruší.)
+* **Horní okraj** zatěžuje strop a střecha celkovou silou $Q$ směrem dolů. Příspěvek je $-Q$.
+* **Dolní okraj** podpírá základ celkovou silou $R$ směrem vzhůru. Příspěvek je $R$.
+
+Dvojný integrál je celková tíha stěny s opačným znaménkem, $-G$. Dostáváme
+$$R-Q-G=0,\qquad\text{tj.}\qquad R=Q+G.$$
+
+**Celková síla na základ závisí jenom na zatížení a vlastní tíze. Nezávisí na materiálu, na rozmístění sloupků ani na velikosti a poloze oken** (pokud otvory započítáme do tíhy). Podle zákona akce a reakce tlačí stejně velkou silou stěna na základ.
+
+Stejně vyjde první řádek tenzoru napětí a vodorovný směr. Opře-li se do boční hrany stěny vítr celkovou silou $W$, musí kotvení do základu přenést vodorovnou sílu právě $W$, ať je stěna uvnitř jakákoliv.
+
+```{prf:remark} co z bilance nepoznáme
+:nonumber:
+Globální tvar dává *celkovou* sílu, ne její rozložení. Jestli stěna tlačí na základ rovnoměrně, nebo hlavně pod sloupky a vedle oken, závisí na jejím vnitřním uspořádání. K tomu už musíme řešit lokální rovnice, zpravidla metodou konečných prvků. Bilance se přitom hodí jako kontrola: součet reakcí vypočtených programem se musí rovnat celkovému zatížení.
+```
+
+## Vzduch v dutině a komínový efekt jsou tatáž úloha
+
+V [přednášce 4](../04/index.md) jsme zjistili, že rotace tíhy vzduchu $\vec f=-\varrho g\,\vec\jmath$ je při vodorovné změně teploty nenulová, a v [přednášce 5](../05/index.md) jsme vypočetli její práci po uzavřené křivce. Greenova věta oba výsledky spojuje. Pro obdélníkovou dutinu $\Omega=[0,d]\times[0,H]$ s teplou stranou v $x=0$ a studenou v $x=d$, ve které hustota závisí jenom na $x$, platí
+\dm$$\oint_{\partial\Omega}\vec f\,\mathrm d\vec r=\iint_\Omega\left(-g\frac{\mathrm d\varrho}{\mathrm dx}\right)\mathrm dx\mathrm dy=-gH\int_0^d\frac{\mathrm d\varrho}{\mathrm dx}\,\mathrm dx=-gH\bigl(\varrho(d)-\varrho(0)\bigr).$$
+Až na znaménko je to vzorec pro komínový efekt. Znaménko minus říká, že kladnou práci koná tíha při oběhu v opačném směru, než je orientace hranice v Greenově větě, tedy po směru hodinových ručiček: podél teplé strany vzhůru a podél studené dolů. Výsledek nezávisí na tom, jak přesně se hustota mezi oběma stranami mění.

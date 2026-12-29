@@ -67,6 +67,9 @@ html_theme_options = {
     'use_fullscreen_button': False,
     'body_max_width': None,
     'navigation_with_keys':False,
+    # Bez horni listy: sablona by do ni pridala druhe vyhledavani a skryte tlacitko,
+    # kvuli kteremu nefunguje schovavani leveho sidebaru.
+    'navbar_persistent': [],
     #'breadcrumbs': True,
 }
 language = 'cs'
@@ -81,7 +84,7 @@ numfig = True
 pygments_style = 'sphinx'
 suppress_warnings = ['myst.domains']
 use_jupyterbook_latex = True
-use_multitoc_numbering = True
+use_multitoc_numbering = False
 myst_dmath_double_inline = True
 
 html_css_files = ['custom.css']

@@ -467,7 +467,7 @@ Pro anizotropní materiály zpravidla volíme souřadné osy tak, že $$E_x > E_
 
 
 Pro statickou rovnováhu platí, že vnitřní síly musí být v rovnováze s vnějšími
-silami, což se matematicky vyjadřuje pomocí rovnic kontinuity pro jednotlivé komponenty. Tyto rovnice mají
+silami, což se matematicky vyjadřuje pomocí rovnic kontinuity pro jednotlivé složky hybnosti (odvození je ve [třetí přednášce](../03/index.md)). Tyto rovnice mají
 tvar $$\sum_{j}\frac{\partial \sigma_{ij}}{\partial x_j} + f_i = 0,$$ kde $f_i$ jsou
 $i$-té komponenty objemové síly působící na těleso. Pro řešení této rovnice
 pomocí metody konečných prvků je nutné převést ji na slabou formulaci, což

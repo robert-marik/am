@@ -134,3 +134,8 @@ div.algorithm p.admonition-title {background-color: lightyellow;}
   .bd-header-article button.sidebar-toggle.secondary-toggle {display: flex;}
   html.bez-praveho-sidebaru .bd-sidebar-secondary {display: none;}
 }
+
+/* Sbalitelne kapitoly, viz custom.js */
+.sbalit-tlacitko {font-size: 0.9rem; font-weight: normal; margin-left: 0.8em; padding: 2px 10px; vertical-align: middle;
+  color: inherit; background: none; border: 1px solid currentColor; border-radius: 4px; cursor: pointer;}
+@media print {.sbalit-tlacitko {display: none;}}

@@ -346,6 +346,44 @@ V praxi z toho plynou i další zásady. Zářezy a otvory neumisťujeme na nata
 
 Orientace trámu je rezerva navíc a nenahrazuje statický výpočet. Ten vychází z pevnostní třídy celého trámu a s lepší stranou nepočítá.
 
+### Proč se prkna při vysoušení prohýbají
+
+Deformaci nemusí vyvolat jenom síla. Dřevo se při vysoušení sesychá, a to podél letokruhů (směr $T$) přibližně dvakrát více než napříč letokruhy (směr $R$). Poměrné zkrácení v těchto směrech označme $s_T$ a $s_R$. Pro smrk vysušený z čerstvého do úplně suchého stavu je přibližně $s_T=8\,\%$ a $s_R=4\,\%$. Uvažujme volný kus dřeva bez vnitřního napětí.
+
+**V osách $R$, $T$ daných letokruhy** je tenzor deformace diagonální a ve všech místech průřezu stejný,
+$$\varepsilon=\begin{pmatrix}-s_R&0\\0&-s_T\end{pmatrix}.$$
+Směry $R$ a $T$ jsou vlastní směry. Úsečky v těchto směrech se jenom zkrátí a pravý úhel mezi nimi zůstane pravým.
+
+**V osách prkna** je situace jiná. Zvolme počátek v dřeni, osu $x_1$ ve směru šířky prkna a osu $x_2$ kolmo k jeho ploše. Směr $R$ v bodě $(x_1,x_2)$ míří od dřeně, tj. ve směru vektoru $(x_1,x_2)$, a směr $T$ je k němu kolmý. Přepočtem do os $x_1$, $x_2$ dostaneme
+$$\varepsilon_{11}=-\frac{s_Rx_1^2+s_Tx_2^2}{x_1^2+x_2^2},\qquad \varepsilon_{22}=-\frac{s_Tx_1^2+s_Rx_2^2}{x_1^2+x_2^2},\qquad \varepsilon_{12}=(s_T-s_R)\frac{x_1x_2}{x_1^2+x_2^2}.$$
+Vlastní čísla $-s_R$ a $-s_T$ jsou všude stejná, vlastní směry se však stáčejí spolu s letokruhy. Proto se objevila komponenta $\varepsilon_{12}$, která popisuje zkosení.
+
+* **Hranol s letokruhy pod úhlem $45^\circ$.** Pro $x_1=x_2$ vychází $\varepsilon_{11}=\varepsilon_{22}=-0.06$ a $\varepsilon_{12}=0.02$. Pravé úhly se změní o $\gamma_{12}=2\varepsilon_{12}=0.04$ radiánu, tj. asi o $2.3^\circ$. Ze čtvercového průřezu se stane přibližně kosočtverec.
+* **Boční prkno.** Uprostřed šířky je $x_1=0$ a prkno se zde nezkosí. Směrem k okrajům zkosení roste a na obou stranách má opačné znaménko. Dohromady tak vznikne oblouk a okraje se zvednou směrem *od dřeně*.
+
+```{figure} prkno_sesychani.png
+Boční prkno v kmeni (vlevo), jeho průřez před vyschnutím a po něm (vpravo). Červeně je vyznačen směr $R$, modře směr $T$. Tyto směry se napříč prknem stáčejí spolu s letokruhy. Čárkovaně původní tvar. Prkno má šířku $b=160\,\mathrm{mm}$ a vzdálenost od dřeně $d=90\,\mathrm{mm}$.
+```
+
+```{prf:remark} odhad prohnutí prkna
+:nonumber:
+Pro tenké prkno ve vzdálenosti $d$ od dřeně, jehož šířka $b$ není oproti $d$ velká, je $x_2\approx d$ a
+$$\varepsilon_{11}\approx -s_T,\qquad \varepsilon_{12}\approx(s_T-s_R)\frac{x_1}{d}.$$
+Všechny vrstvy prkna se tedy zkracují stejně, $u_1\approx -s_Tx_1$ a $\frac{\partial u_1}{\partial x_2}\approx 0$. Z definice $\varepsilon_{12}$ potom plyne
+$$\frac{\partial u_2}{\partial x_1}\approx 2\varepsilon_{12}\approx 2(s_T-s_R)\frac{x_1}{d}\qquad\text{a integrací}\qquad u_2\approx(s_T-s_R)\frac{x_1^2}{d}+\text{konst.}$$
+Okraj $x_1=\frac b2$ se proto oproti středu zvedne o
+$$p\approx(s_T-s_R)\frac{b^2}{4d}.$$
+```
+
+Například pro $b=80\,\mathrm{mm}$ a $d=90\,\mathrm{mm}$ je $p\approx 0.7\,\mathrm{mm}$. U širokých prken blízko dřeně vzorec prohnutí nadhodnocuje. Pro $b=160\,\mathrm{mm}$ dává $2.8\,\mathrm{mm}$, přesnější výpočet $2.3\,\mathrm{mm}$. Dřevo v místnosti navíc vyschne jenom zčásti a prohne se úměrně méně.
+
+Ze vzorce je vidět, co s prohnutím můžeme dělat.
+* Prohnutí roste s *druhou mocninou* šířky. Prkno poloviční šířky se prohne čtyřikrát méně. Proto se spárovka lepí z úzkých lamel.
+* Příčinou je *rozdíl* $s_T-s_R$. Materiál, který by se sesychal ve všech směrech stejně, by se jenom zmenšil a zůstal by rovný.
+* Radiální prkno, ve kterém jsou letokruhy kolmé k ploše, se téměř neprohne, protože vlastní směry jsou v celém prkně skoro rovnoběžné s jeho hranami.
+
+[Interaktivní simulace: proč se prkna kroutí.](https://claude.ai/artifact/KFdxN8W7U9Tp7gp4rzNUHF?sk=BxWrjuhBw_foTF7yvT9vDA) V simulaci je možné měnit tvar výřezu, jeho rozměry i polohu v kmeni a sledovat prohnutí prkna, zkosení hranolu nebo vznik trhliny v hranolu s dření.
+
 ### Literatura a odkazy
 
 Pro využití v dřevařských úlohách viz též A. Požgaj, Štruktúra a
